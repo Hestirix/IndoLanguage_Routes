@@ -4,88 +4,56 @@ Language Routes
 Developed by Dennis & Neylan
 Engineering in Python
 
-This program searches linguistic datasets to find words,
-their meanings, languages, historical roots, and cognates.
+Searches IE-CoR CSV files for words, meanings, and related cognate sets.
 """
 
 import csv
 from pathlib import Path
+from cleanup import remove_duplicates, sort_results, limit_results
 
-
-# Locate the CSV files.
+# Locate the CSV files next to this script.
 data_folder = Path(__file__).parent / "data"
-
 forms_file = data_folder / "forms.csv"
 languages_file = data_folder / "languages.csv"
 parameters_file = data_folder / "parameters.csv"
 cognates_file = data_folder / "cognates.csv"
 cognatesets_file = data_folder / "cognatesets.csv"
 
-
-# Load languages into a dictionary.
+# Match language IDs to language names.
 languages = {}
-
 with open(languages_file, "r", encoding="utf-8-sig", newline="") as file:
-    reader = csv.DictReader(file)
-
-    for row in reader:
+    for row in csv.DictReader(file):
         languages[row["ID"]] = row["Name"]
 
-
-# Load concepts (meanings).
+# Match concept IDs to their meanings.
 concepts = {}
-
 with open(parameters_file, "r", encoding="utf-8-sig", newline="") as file:
-    reader = csv.DictReader(file)
-
-    for row in reader:
+    for row in csv.DictReader(file):
         concepts[row["ID"]] = row["Name"]
 
-
-# Load all word records using their unique IDs.
+# Store each word record by its unique form ID.
 forms = {}
-
 with open(forms_file, "r", encoding="utf-8-sig", newline="") as file:
-    reader = csv.DictReader(file)
-
-    for row in reader:
+    for row in csv.DictReader(file):
         forms[row["ID"]] = row
 
-
-# Connect words to cognate sets and cognate sets to words.
-cognate_links = {}
-set_members = {}
+# Build both directions of the cognate relationships.
+cognate_links = {}  # form ID -> list of cognate-set IDs
+set_members = {}    # cognate-set ID -> list of form IDs
 
 with open(cognates_file, "r", encoding="utf-8-sig", newline="") as file:
-    reader = csv.DictReader(file)
-
-    for row in reader:
+    for row in csv.DictReader(file):
         form_id = row["Form_ID"]
         cognate_id = row["Cognateset_ID"]
+        cognate_links.setdefault(form_id, []).append(cognate_id)
+        set_members.setdefault(cognate_id, []).append(form_id)
 
-        if form_id not in cognate_links:
-            cognate_links[form_id] = []
-
-        cognate_links[form_id].append(cognate_id)
-
-        # Store the members belonging to each cognate set.
-        if cognate_id not in set_members:
-            set_members[cognate_id] = []
-
-        set_members[cognate_id].append(form_id)
-
-
-# Load reconstructed root information.
+# Store root information for each cognate set.
 cognate_sets = {}
-
 with open(cognatesets_file, "r", encoding="utf-8-sig", newline="") as file:
-    reader = csv.DictReader(file)
-
-    for row in reader:
+    for row in csv.DictReader(file):
         cognate_sets[row["ID"]] = row
 
-
-# Display the application title and search menu.
 print("LANGUAGE ROUTES")
 print("------------------------------")
 print("1. Search by word")
@@ -93,99 +61,93 @@ print("2. Search by meaning")
 
 choice = input("\nChoose an option (1 or 2): ").strip()
 
-
-if choice == "1" or choice == "2":
-
+if choice in ("1", "2"):
     search_term = input("Enter your search: ").strip().casefold()
     matches = 0
+    displayed_sets = set()  # Prevent repeated cognate groups.
 
-    # Search through all the recorded words.
     for form_id, row in forms.items():
         word = row["Form"]
-        language_id = row["Language_ID"]
-        concept_id = row["Parameter_ID"]
-
-        language_name = languages.get(language_id, "Unknown")
-        meaning = concepts.get(concept_id, "Unknown")
+        language_name = languages.get(row["Language_ID"], "Unknown")
+        meaning = concepts.get(row["Parameter_ID"], "Unknown")
 
         if choice == "1":
             is_match = word.strip().casefold() == search_term
         else:
             is_match = meaning.strip().casefold() == search_term
 
-        if search_term and is_match:
-            matches += 1
+        if not search_term or not is_match:
+            continue
 
-            print(f"\nRESULT {matches}")
+        matches += 1
+
+        print(f"\nRESULT {matches}")
+        print("------------------------------")
+        print(f"Word: {word}")
+        print(f"Language: {language_name}")
+        print(f"Meaning: {meaning}")
+
+        related_sets = cognate_links.get(form_id, [])
+
+        if not related_sets:
+            print("Cognate Set: Not available")
+            continue
+
+        for cognate_id in related_sets:
+            # Avoid showing the same group more than once.
+            if cognate_id in displayed_sets:
+                continue
+
+            displayed_sets.add(cognate_id)
+
+            print(f"\nCognate Set ID: {cognate_id}")
+
+            set_info = cognate_sets.get(cognate_id, {})
+            root_form = set_info.get("Root_Form", "")
+            root_language = set_info.get("Root_Language", "")
+
+            if root_form:
+                print(f"Recorded Root: {root_form}")
+
+            if root_language:
+                print(f"Root Language: {root_language}")
+
+            # Collect related words from the same cognate set.
+            related_results = []
+
+            for related_id in set_members.get(cognate_id, []):
+                if related_id == form_id:
+                    continue
+
+                related_row = forms.get(related_id)
+
+                if related_row is None:
+                    continue
+
+                related_results.append({
+                    "id": related_id,
+                    "word": related_row["Form"],
+                    "language": languages.get(
+                        related_row["Language_ID"], "Unknown"
+                    ),
+                })
+
+            # Use cleanup.py to organize the results.
+            unique_results = remove_duplicates(related_results)
+            sorted_results = sort_results(unique_results)
+            visible_results = limit_results(sorted_results, 20)
+
+            print("\nHISTORICALLY RELATED WORDS")
             print("------------------------------")
-            print(f"Word: {word}")
-            print(f"Language: {language_name}")
-            print(f"Meaning: {meaning}")
 
-            # Find the cognate sets for the matching word.
-            related_sets = cognate_links.get(form_id, [])
+            if not visible_results:
+                print("No other related words found.")
 
-            if related_sets:
+            for number, item in enumerate(visible_results, start=1):
+                print(f"{number}. {item['word']} — {item['language']}")
 
-                for cognate_id in related_sets:
-                    print(f"\nCognate Set ID: {cognate_id}")
-
-                    set_info = cognate_sets.get(cognate_id, {})
-                    root_form = set_info.get("Root_Form", "")
-                    root_language = set_info.get("Root_Language", "")
-
-                    if root_form:
-                        print(f"Recorded Root: {root_form}")
-
-                    if root_language:
-                        print(f"Root Language: {root_language}")
-
-                    # Find all other forms in the same cognate set.
-                    related_form_ids = set_members.get(cognate_id, [])
-
-                    print("\nHISTORICALLY RELATED WORDS")
-                    print("------------------------------")
-
-                    related_count = 0
-                    displayed = set()
-
-                    for related_id in related_form_ids:
-
-                        # Do not display the searched record again.
-                        if related_id == form_id:
-                            continue
-
-                        related_row = forms.get(related_id)
-
-                        if related_row is None:
-                            continue
-
-                        related_word = related_row["Form"]
-                        related_language_id = related_row["Language_ID"]
-
-                        related_language = languages.get(
-                            related_language_id, "Unknown"
-                        )
-
-                        # Avoid displaying duplicate records.
-                        if related_id in displayed:
-                            continue
-
-                        displayed.add(related_id)
-                        related_count += 1
-
-                        print(
-                            f"{related_count}. {related_word} "
-                            f"— {related_language}"
-                        )
-
-                    if related_count == 0:
-                        print("No other related words found.")
-
-                    print(f"\nRelated words found: {related_count}")
-
-            else:
-                print("Cognate Set: Not available")
+            print(f"\nRelated words found: {len(unique_results)}")
+            print(f"Showing: {len(visible_results)}")
 
     if matches == 0:
         print("\nNo matching records were found.")
