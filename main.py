@@ -54,14 +54,24 @@ with open(cognatesets_file, "r", encoding="utf-8-sig", newline="") as file:
     for row in csv.DictReader(file):
         cognate_sets[row["ID"]] = row
 
-print("LANGUAGE ROUTES")
-print("------------------------------")
-print("1. Search by word")
-print("2. Search by meaning")
+# Keep the program running until the user chooses Exit.
+while True:
+    print("\nLANGUAGE ROUTES")
+    print("------------------------------")
+    print("1. Search by word")
+    print("2. Search by meaning")
+    print("3. Exit")
 
-choice = input("\nChoose an option (1 or 2): ").strip()
+    choice = input("\nChoose an option (1, 2, or 3): ").strip()
 
-if choice in ("1", "2"):
+    if choice == "3":
+        print("\nThank you for using Language Routes!")
+        break
+
+    if choice not in ("1", "2"):
+        print("\nInvalid option. Please enter 1, 2, or 3.")
+        continue
+
     search_term = input("Enter your search: ").strip().casefold()
     matches = 0
     displayed_sets = set()  # Prevent repeated cognate groups.
@@ -154,5 +164,3 @@ if choice in ("1", "2"):
 
     print(f"\nTotal search matches: {matches}")
 
-else:
-    print("\nInvalid option. Please enter 1 or 2.")
