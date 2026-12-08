@@ -4,7 +4,7 @@ Language Routes
 Developed by Dennis & Neylan
 Engineering in Python
 
-Reads words from forms.csv and displays their
+Reads words from word database and displays their
 language names and meanings using related CSV files.
 """
 
@@ -38,61 +38,52 @@ with open(parameters_file, "r", encoding="utf-8-sig", newline="") as file:
     for row in reader:
         concepts[row["ID"]] = row["Name"]
 
-
-
-# Ask the user which word they want to find.
+# Display the application title.
 print("LANGUAGE ROUTES")
 print("------------------------------")
 
-search_word = input("Enter a word to search: ").strip().casefold()
+# Let the user choose how to search.
+print("1. Search by word")
+print("2. Search by meaning")
 
-# Keep track of how many matching words we find.
-matches = 0
+choice = input("\nChoose an option (1 or 2): ").strip()
 
-# Open the dataset and search through its records.
-with open(forms_file, "r", encoding="utf-8-sig", newline="") as file:
-    reader = csv.DictReader(file)
+if choice == "1" or choice == "2":
+    search_term = input("Enter your search: ").strip().casefold()
+    matches = 0
 
-    for row in reader:
-        word = row["Form"]
+    with open(forms_file, "r", encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file)
 
-        # Compare the dataset word with the user's input.
-        if search_word and word.strip().casefold() == search_word:
-            matches += 1
-
+        for row in reader:
+            word = row["Form"]
             language_id = row["Language_ID"]
             concept_id = row["Parameter_ID"]
 
             language_name = languages.get(language_id, "Unknown")
             meaning = concepts.get(concept_id, "Unknown")
 
-            print(f"\nResult {matches}")
-            print(f"Word: {word}")
-            print(f"Language: {language_name}")
-            print(f"Meaning: {meaning}")
+            # Compare either the word or the meaning.
+            if choice == "1":
+                is_match = word.strip().casefold() == search_term
+            else:
+                is_match = meaning.strip().casefold() == search_term
 
-# Display a message if the search found nothing.
-if matches == 0:
-    print("\nNo matching word was found.")
+            if search_term and is_match:
+                matches += 1
 
-print(f"\nTotal matches: {matches}")
+                print(f"\nResult {matches}")
+                print(f"Word: {word}")
+                print(f"Language: {language_name}")
+                print(f"Meaning: {meaning}")
+
+    if matches == 0:
+        print("\nNo matching records were found.")
+
+    print(f"\nTotal matches: {matches}")
+
+else:
+    print("\nInvalid option. Please enter 1 or 2.")
 
 
 
-# Display the first 10 German words in the dataset.
-print("\nFIRST 10 GERMAN WORDS")
-print("------------------------------")
-
-count = 0
-
-with open(forms_file, "r", encoding="utf-8-sig", newline="") as file:
-    reader = csv.DictReader(file)
-
-    for row in reader:
-        if row["Language_ID"] == "27":
-            count += 1
-
-            print(f"{count}. {row['Form']}")
-
-            if count == 10:
-                break
