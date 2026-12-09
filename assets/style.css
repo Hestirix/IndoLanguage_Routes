@@ -1,0 +1,108 @@
+:root { --route-teal: #55d6c2; --route-gold: #d7b777; }
+.stApp { background: radial-gradient(ellipse at 95% 5%, #153239 0, transparent 35%), #091322; }
+.block-container { max-width: 1180px; padding-top: 1.8rem; padding-bottom: 3rem; }
+header[data-testid="stHeader"] { background: transparent; }
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: .7rem; }
+.brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #55d6c266; border-radius: 12px; color: #55d6c2; font-weight: 700; }
+.brand-name { color: #edf4fa; font-size: 1.1rem; font-weight: 650; letter-spacing: .02em; }
+.brand-sub { color: #9cabbc; font-size: .73rem; letter-spacing: .15em; text-transform: uppercase; }
+.hero { position: relative; isolation: isolate; padding: 2rem 1.8rem 2.1rem; margin: .2rem 0 .6rem; overflow: hidden; border: 1px solid #55d6c22b; border-radius: 20px; background: radial-gradient(ellipse at 83% 37%, #23646066, transparent 58%), radial-gradient(ellipse at 100% 100%, #d7b77713, transparent 40%), linear-gradient(120deg, #0b1728, #112b38); box-shadow: inset 0 1px 0 #a5efe10b, 0 18px 45px #00000012; }
+.hero::before { content: ""; position: absolute; z-index: -1; pointer-events: none; right: -9%; top: -8%; width: 89%; height: 120%; background: linear-gradient(105deg, #55d6c2 20%, #82e4d5 66%, #d7b777); opacity: .68; filter: drop-shadow(0 0 .7px #55d6c2); -webkit-mask: url("__WORLD_MAP_URI__") center / contain no-repeat; mask: url("__WORLD_MAP_URI__") center / contain no-repeat; }
+.hero::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(90deg, #0b1728fa 6%, #0b1728e6 28%, #0b172850 60%, transparent 88%), linear-gradient(0deg, #0b172880, transparent 25%, transparent 85%, #0b172826); }
+.eyebrow { color: #d7b777; font-size: .73rem; font-weight: 650; letter-spacing: .17em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(2.4rem, 5.1vw, 3.65rem); font-weight: 700; letter-spacing: -.05em; line-height: 1.06; margin: 1rem 0 1.2rem; max-width: 660px; padding: 0; text-wrap: balance; text-shadow: 0 2px 20px #09132280; }
+.hero h1 .accent { color: #70e0ca; }
+.hero p { color: #becddb; max-width: 560px; font-size: 1.05rem; line-height: 1.75; margin-bottom: 0; }
+.route-art { position: absolute; right: 1%; top: 19%; width: 29%; max-width: 320px; height: auto; opacity: .9; pointer-events: none; }
+.route-point { filter: drop-shadow(0 0 3px #d7b77788); }
+.route-highlights { filter: drop-shadow(0 0 3px #55d6c288); }
+.route-signal { opacity: 0; stroke-dasharray: .09 .91; stroke-dashoffset: .1; }
+.section-kicker { color: #55d6c2; font-size: .73rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; margin: .2rem 0 .6rem; }
+.stTabs [data-baseweb="tab-list"] { gap: 2rem; margin-bottom: .6rem; }
+.stTabs [data-baseweb="tab"] { font-size: 1rem; }
+[data-testid="stForm"], [data-testid="stVerticalBlockBorderWrapper"] > div { border-radius: 16px; }
+[data-testid="stForm"] { background: #102034bb; border-color: #294055; padding: 1.5rem; }
+[data-testid="stMetric"] { background: #102034bb; border: 1px solid #243b50; border-radius: 14px; padding: 1.15rem; }
+[data-testid="stMetricValue"] { color: #55d6c2; }
+[data-testid="stExpander"] { border-color: #2c4156; border-radius: 12px; background: #10203488; }
+[data-testid="stTextInput"] input { min-height: 48px; }
+[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-primaryFormSubmit"], [data-testid="stBaseButton-secondaryFormSubmit"] { min-height: 44px; border-radius: 9px; }
+[data-testid="stBaseButton-primaryFormSubmit"] p { color: #091322; font-weight: 650; }
+.intro-card { border-top: 2px solid #d7b777; padding: 1.15rem 0; margin-top: 1.6rem; }
+.intro-card h3 { font-size: 1.05rem; color: #e8eff5; padding: 0 0 .5rem; }
+.intro-card p { color: #acbbcd; line-height: 1.65; font-size: .94rem; }
+.footer { border-top: 1px solid #243b50; margin-top: 2.5rem; padding-top: 1.2rem; color: #94a7bd; font-size: .8rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.footer { align-items: center; }
+.footer-sub { margin-top: .3rem; font-size: .75rem; }
+.footer a.github-link { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 44px; padding: .5rem 1rem; border: 1px solid #39635f; border-radius: 10px; background: #102b32; color: #a5efe1; font-size: .88rem; font-weight: 600; text-decoration: none; }
+.github-link svg { flex: 0 0 20px; }
+.github-link:focus-visible { outline: 2px solid #d7b777; outline-offset: 4px; }
+/* Own classes and Streamlit's public container-key classes keep styling scoped.
+   Existing data-testid selectors target controls in the pinned Streamlit version. */
+.st-key-search_results [data-testid="stMetric"], .st-key-search_results [data-testid="stExpander"] { transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+.st-key-search_results [data-testid="stExpander"] { overflow: hidden; }
+.st-key-search_results [data-testid="stExpander"] details > summary { padding: .9rem 1rem; transition: background-color 180ms ease; }
+[class*="st-key-root_card_"] { position: relative; margin: .3rem 0 .8rem; padding: 1.35rem 1.5rem; border: 1px solid #55d6c245; border-left: 3px solid #d7b777; border-radius: 12px; background: radial-gradient(ellipse at 10% 0%, #55d6c214, transparent 70%), #0d1e2e; box-shadow: inset 0 0 30px #55d6c207; }
+[class*="st-key-root_card_"]::after { content: ""; position: absolute; width: 44px; height: 1px; top: 1rem; right: 1rem; background: linear-gradient(90deg, transparent, #d7b77799); pointer-events: none; }
+[class*="st-key-recorded_root_"] [data-testid="stText"] { color: #a5efe1; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.45; overflow-wrap: anywhere; text-shadow: 0 0 22px #55d6c21c; }
+[class*="st-key-root_card_"] [data-testid="stCaptionContainer"] { color: #d7b777; letter-spacing: .1em; font-size: .7rem; }
+.relationship-guide { padding: 1.6rem; margin: .25rem 0 1.4rem; border: 1px solid #365356; border-radius: 16px; background: radial-gradient(ellipse at 90% 0%, #55d6c213, transparent 65%), #102034; }
+.relationship-guide h2 { font-size: 1.7rem; margin: 0 0 1.4rem; padding: 0; }
+.relationship-flow { display: grid; grid-template-columns: 1fr 24px 1fr 24px 1fr; align-items: center; gap: .8rem; }
+.relationship-step { align-self: stretch; padding: 1rem; background: #09132280; border-radius: 10px; border-top: 1px solid #55d6c24d; }
+.relationship-step .step-number { color: #d7b777; font-family: Georgia, serif; font-size: 1.4rem; }
+.relationship-step h3 { font-size: 1rem; padding: .6rem 0 .4rem; }
+.relationship-step p { margin: 0; color: #acbbcd; font-size: .9rem; line-height: 1.6; }
+.flow-connector { color: #55d6c2; font-size: 1.5rem; text-align: center; }
+.relationship-guide p.guide-note { color: #acbbcd; font-size: .8rem; line-height: 1.6; margin: 1.2rem 0 0; }
+/* No timers, JavaScript, or extra Python reruns. Intro motion settles;
+   hovering the hero brings its ambient connections back to life. */
+@media (prefers-reduced-motion: no-preference) {
+  .route-branch { stroke-dasharray: 1; animation: route-reveal 2.6s ease-out both; }
+  .branch-middle { animation-delay: 180ms; }
+  .branch-lower { animation-delay: 360ms; }
+  .route-point { transform-box: fill-box; transform-origin: center; animation: connection-pulse 2s ease-in-out 2; }
+  .point-upper { animation-delay: 400ms; }
+  .point-lower { animation-delay: 800ms; }
+  .route-signal { animation: route-travel 4.8s linear both; }
+  .signal-middle { animation-delay: -1.6s; }
+  .signal-lower { animation-delay: -.8s; }
+  .st-key-search_results [data-testid="stMetric"], .st-key-search_results [data-testid="stExpander"] { animation: results-enter 340ms ease-out both; }
+  [class*="st-key-root_card_"] { animation: root-highlight 1.2s ease-out both; }
+  button, .github-link, .stTabs [data-baseweb="tab"] { transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease; }
+}
+@media (hover: hover) {
+  .st-key-search_results [data-testid="stMetric"]:hover, .st-key-search_results [data-testid="stExpander"]:hover { border-color: #55d6c269; box-shadow: 0 5px 20px #00000018; }
+  .st-key-search_results [data-testid="stExpander"] details > summary:hover { background-color: #55d6c20b; }
+  .stTabs [data-baseweb="tab"]:hover { color: #a5efe1; }
+  .footer a.github-link:hover { color: #e8fff9; background: #173b41; border-color: #55d6c2; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero:hover .route-signal { animation-name: route-travel; animation-duration: 5.6s; animation-iteration-count: infinite; }
+  .hero:hover .route-point { animation-duration: 3s; animation-iteration-count: infinite; }
+  [data-testid="stBaseButton-primaryFormSubmit"]:not(:disabled):hover, [data-testid="stBaseButton-secondary"]:not(:disabled):hover, [data-testid="stBaseButton-secondaryFormSubmit"]:not(:disabled):hover, .github-link:hover { transform: translateY(-2px); box-shadow: 0 5px 16px #55d6c214; }
+}
+@keyframes route-reveal { from { stroke-dashoffset: 1; opacity: .2; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes route-travel { 0% { stroke-dashoffset: .1; opacity: 0; } 12%, 78% { opacity: .9; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes connection-pulse { 0%, 100% { opacity: .65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.18); } }
+@keyframes results-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes root-highlight { from { border-color: #d7b77799; box-shadow: 0 0 20px #55d6c21a; } to { border-color: #55d6c245; border-left-color: #d7b777; box-shadow: inset 0 0 30px #55d6c207; } }
+@media (prefers-reduced-motion: reduce) {
+  .route-art *, .st-key-search_results *, .github-link, .stTabs *, button { animation: none !important; transition: none !important; }
+}
+@media (max-width: 760px) {
+  .block-container { padding-top: 1.5rem; }
+  .brand { margin-bottom: 1rem; }
+  .route-art { display: none; }
+  .hero { padding: 1.5rem 1.1rem; border-radius: 16px; }
+  .hero h1 { font-size: clamp(2rem, 7.9vw, 3rem); letter-spacing: -.045em; }
+  .hero .eyebrow { font-size: .65rem; letter-spacing: .12em; line-height: 1.7; }
+  .hero::before { width: 145%; height: 100%; right: -43%; top: -5%; opacity: .48; }
+  .hero::after { background: linear-gradient(90deg, #0b1728ed, #0b17289c 55%, #0b172840); }
+  .relationship-flow { grid-template-columns: 1fr; gap: .5rem; }
+  .flow-connector { transform: rotate(90deg); line-height: 1; }
+  .relationship-guide { padding: 1.1rem; }
+  [class*="st-key-root_card_"] { padding: 1rem; }
+  [data-testid="stForm"] { padding: 1rem; }
+}
+
